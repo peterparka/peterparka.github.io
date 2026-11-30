@@ -81,6 +81,17 @@ a:visited {
 .design-word {
     display: inline-block;
     cursor: default;
+    /* Lock the height so different fonts can't make the header grow or shrink */
+    height: 1em;
+    line-height: 1;
+    vertical-align: top;
+    position: relative;
+    top: 0.1em;
+    overflow: visible;
+}
+
+.design-word span {
+    line-height: 1;
 }
 
 .high {
