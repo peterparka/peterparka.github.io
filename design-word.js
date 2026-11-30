@@ -1,4 +1,4 @@
-// Playful "design" word in the header: swaps to a new font every second.
+// Playful "design" word in the header: swaps to a new font every 0.4 seconds.
 // Hover it to scramble each letter into a different font.
 (function () {
   var word = document.getElementById("design-word");
@@ -55,7 +55,7 @@
 
   function start() {
     stop();
-    timer = setInterval(next, 1000);
+    timer = setInterval(next, 400);
   }
 
   function stop() {
