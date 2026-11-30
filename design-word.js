@@ -19,26 +19,27 @@
     return "'" + name + "', " + base;
   }
 
-  // Reserve the width of the widest font so "+ product" doesn't jump around.
-  function reserveWidth() {
+  // Size the word to fit its current font, so "+ product" slides closer for
+  // narrow fonts and further away for wide ones. The CSS transition on
+  // width makes the move smooth instead of a jump.
+  function fit() {
     var probe = word.cloneNode(true);
     probe.removeAttribute("id");
     probe.style.position = "absolute";
     probe.style.visibility = "hidden";
+    probe.style.width = "auto";
+    probe.style.transition = "none";
     word.parentNode.appendChild(probe);
-    var max = word.getBoundingClientRect().width;
-    fonts.forEach(function (f) {
-      probe.style.fontFamily = family(f);
-      max = Math.max(max, probe.getBoundingClientRect().width);
-    });
+    var w = probe.getBoundingClientRect().width;
     probe.remove();
-    word.style.minWidth = Math.ceil(max) + "px";
+    word.style.width = Math.ceil(w) + "px";
   }
 
   function next() {
     i = (i + 1) % fonts.length;
     word.textContent = text;
     word.style.fontFamily = family(fonts[i]);
+    fit();
   }
 
   function scramble() {
@@ -51,6 +52,7 @@
       s.style.transform = "rotate(" + (Math.random() * 16 - 8) + "deg)";
       word.appendChild(s);
     });
+    fit();
   }
 
   function start() {
@@ -71,7 +73,7 @@
   Promise.all(fonts.map(function (f) {
     return document.fonts ? document.fonts.load("14px '" + f + "'").catch(function () {}) : null;
   })).then(function () { return ready; }).then(function () {
-    reserveWidth();
+    fit();
     next();
     start();
   });

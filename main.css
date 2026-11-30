@@ -88,6 +88,9 @@ a:visited {
     position: relative;
     top: 0.1em;
     overflow: visible;
+    white-space: nowrap;
+    /* Smoothly slide "+ product" as the word gets wider or narrower */
+    transition: width 0.15s ease-out;
 }
 
 .design-word span {
