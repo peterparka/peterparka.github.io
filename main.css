@@ -127,6 +127,15 @@ a:visited {
     color: #003906;
 }
 
+/* Shape-shifting gradient dot below the resume link */
+.morph-dot {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 6px 0 0 5px;
+    overflow: visible;
+}
+
 
 
 /* Project table of contents */
