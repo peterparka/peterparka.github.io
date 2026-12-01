@@ -78,11 +78,6 @@ a:visited {
     font-size: 14px;
 }
 
-.design-word {
-    display: inline-block;
-    cursor: default;
-}
-
 .high {
     border-bottom: 4px solid #73f7dd;
     padding-bottom: -5px;
