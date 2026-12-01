@@ -1,4 +1,4 @@
-// Playful "design" word in the header: swaps to a new font every 0.4 seconds.
+// Playful "design" word in the header: swaps to a new font every second.
 // Hover it to scramble each letter into a different font.
 (function () {
   var word = document.getElementById("design-word");
@@ -19,27 +19,26 @@
     return "'" + name + "', " + base;
   }
 
-  // Size the word to fit its current font, so "+ product" slides closer for
-  // narrow fonts and further away for wide ones. The CSS transition on
-  // width makes the move smooth instead of a jump.
-  function fit() {
+  // Reserve the width of the widest font so "+ product" doesn't jump around.
+  function reserveWidth() {
     var probe = word.cloneNode(true);
     probe.removeAttribute("id");
     probe.style.position = "absolute";
     probe.style.visibility = "hidden";
-    probe.style.width = "auto";
-    probe.style.transition = "none";
     word.parentNode.appendChild(probe);
-    var w = probe.getBoundingClientRect().width;
+    var max = word.getBoundingClientRect().width;
+    fonts.forEach(function (f) {
+      probe.style.fontFamily = family(f);
+      max = Math.max(max, probe.getBoundingClientRect().width);
+    });
     probe.remove();
-    word.style.width = Math.ceil(w) + "px";
+    word.style.minWidth = Math.ceil(max) + "px";
   }
 
   function next() {
     i = (i + 1) % fonts.length;
     word.textContent = text;
     word.style.fontFamily = family(fonts[i]);
-    fit();
   }
 
   function scramble() {
@@ -52,12 +51,11 @@
       s.style.transform = "rotate(" + (Math.random() * 16 - 8) + "deg)";
       word.appendChild(s);
     });
-    fit();
   }
 
   function start() {
     stop();
-    timer = setInterval(next, 400);
+    timer = setInterval(next, 1000);
   }
 
   function stop() {
@@ -73,7 +71,7 @@
   Promise.all(fonts.map(function (f) {
     return document.fonts ? document.fonts.load("14px '" + f + "'").catch(function () {}) : null;
   })).then(function () { return ready; }).then(function () {
-    fit();
+    reserveWidth();
     next();
     start();
   });
